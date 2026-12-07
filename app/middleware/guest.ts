@@ -1,16 +1,13 @@
 import { useAuth } from "~/stores/use-auth.store";
 
-export default defineNuxtRouteMiddleware(() => {
-  console.info("mw:guest");
-
+export default defineNuxtRouteMiddleware((to, from) => {
+  const { $$ } = useNuxtApp();
   const auth = useAuth();
-  const {
-    services: {
-      auth: { DEFAULT_AUTHENTICATED_ROUTE_NAME },
-    },
-  } = useAppConfig();
-  const localePath = useLocalePath();
+
+  $$.onDebug({ "mw:guest": { to, from } });
 
   if (auth.isAuth)
-    return navigateTo(localePath({ name: DEFAULT_AUTHENTICATED_ROUTE_NAME }));
+    return navigateTo({
+      name: $$.config("services.auth.DEFAULT_AUTHENTICATED_ROUTE_NAME"),
+    });
 });

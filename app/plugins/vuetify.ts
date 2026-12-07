@@ -74,6 +74,13 @@ export default defineNuxtPlugin({
         global: {
           // ripple: true,
         },
+        VForm: {
+          autocomplete: "off",
+          autocapitalize: "none",
+          autocorrect: "off",
+          spellcheck: false,
+          novalidate: true,
+        },
         VBtn: {
           rounded: true,
         },
@@ -100,9 +107,6 @@ export default defineNuxtPlugin({
         },
         VMenu: {
           transition: (<any>useAppConfig().ui).DEFAULT_TRANSITION,
-        },
-        VForm: {
-          autocomplete: "off",
         },
         // <CustomComponent>: {
         //   "foo:1": "bar",

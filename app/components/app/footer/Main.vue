@@ -170,6 +170,9 @@ const d = useDisplay();
                     item.title
                   }}</VListItemTitle>
                 </VListItem>
+                <VListItem link :to="{ name: 'inbox' }">
+                  <VListItemTitle class="text-body-2"> Inbox </VListItemTitle>
+                </VListItem>
               </VList>
             </VCol>
 
@@ -307,10 +310,3 @@ const d = useDisplay();
     </VFooter>
   </VThemeProvider>
 </template>
-
-<!-- scoped component styles -->
-<style lang="scss" scoped></style>
-<!-- css modules, per-class hashing -->
-<style module></style>
-<!-- global styles -->
-<style lang="scss"></style>

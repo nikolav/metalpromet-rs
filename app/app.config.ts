@@ -28,8 +28,8 @@ export default defineAppConfig({
 
   services: {
     auth: {
-      DEFAULT_AUTHENTICATED_ROUTE_NAME: "index",
-      DEFAULT_UNAUTHENTICATED_ROUTE_NAME: "auth",
+      DEFAULT_AUTHENTICATED_ROUTE_NAME: "inbox",
+      DEFAULT_UNAUTHENTICATED_ROUTE_NAME: "index",
       defaultsAuthenticate: <IAuthenticateOptions>{
         timeoutMs: 8122,
       },
