@@ -120,29 +120,41 @@ const appNavHeight = computed(() =>
               <p
                 v-for="item in [
                   {
-                    icon: 'mdi:wrench-outline',
+                    icon: {
+                      icon: 'local:hand-holds-wrench',
+                      props: { size: '2.33rem', class: '!-rotate-3 -translate-x-1' },
+                    },
                     text: d.mdAndUp.value
                       ? 'Kompletne metaloprerađivačke usluge'
                       : 'Metaloprerađivačke usluge',
                   },
                   {
-                    icon: 'mdi:sync',
+                    icon: {
+                      icon: 'mdi:sync',
+                      props: {},
+                    },
                     text: 'Od ideje do montaže',
                   },
                   {
-                    icon: 'mdi:package-variant-closed-check',
+                    icon: {
+                      icon: 'mdi:package-variant-closed-check',
+                      props: {},
+                    },
                     text: 'Sve na jednom mestu',
                   },
                 ]"
                 class="text-shadow-md font-weight-bold"
                 :class="[d.smAndUp.value ? 'text-h4' : 'text-h5']"
               >
-                <IconX
-                  v-if="d.smAndUp.value"
-                  :icon="item.icon"
-                  class="opacity-50"
-                  size="3.33rem"
-                />
+                <span class="d-inline-block w-[4.25rem]">
+                  <IconX
+                    v-if="d.smAndUp.value"
+                    :icon="item.icon.icon"
+                    class="opacity-50"
+                    size="3.33rem"
+                    v-bind="item.icon.props"
+                  />
+                </span>
                 <span :class="[{ 'ms-6': d.smAndUp.value }]">{{
                   item.text
                 }}</span>
