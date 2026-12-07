@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDisplay } from "vuetify";
+import { useDisplay, useTheme } from "vuetify";
 
 import { isPresent } from "~/utils/is-present";
 import { useToggleFlag } from "~/composables/utils/use-toggle-flag";
@@ -48,6 +48,9 @@ const navItems = <any[]>[
   },
 ];
 const mergeItemProps = $$.deepmerge();
+
+const theme = useTheme();
+const themeDark = computed(() => theme.global.current.value.dark);
 
 // @@eos
 </script>
@@ -126,7 +129,11 @@ const mergeItemProps = $$.deepmerge();
           <IconX
             icon="local:logo-mp-title"
             size="2rem"
-            class="text-[rgba(var(--v-theme-ui),1)]"
+            :class="[
+              themeDark
+                ? 'text-v-on-surface/[.5]'
+                : 'text-[rgba(var(--v-theme-ui),1)]',
+            ]"
           />
         </NuxtLinkLocale>
       </VAppBarTitle>
