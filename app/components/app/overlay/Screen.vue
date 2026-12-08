@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<{ propsContent?: any }>(), {
 <template>
   <ClientOnly class="component--AppOverlayScreen">
     <VDialog
+      close-on-back
       fullscreen
       :scrim="false"
       transition="app-transition-slide-y-r"

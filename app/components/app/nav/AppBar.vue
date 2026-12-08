@@ -65,6 +65,7 @@ const themeDark = computed(() => theme.global.current.value.dark);
     <template v-if="d.mobile.value">
       <VAppBarNavIcon variant="plain" @click="toggleNavMenu" />
       <AppOverlayScreen
+        close-on-back
         v-model="toggleNavMenu.isActive.value"
         transition="app-transition-slide-in-out-x-full"
       >

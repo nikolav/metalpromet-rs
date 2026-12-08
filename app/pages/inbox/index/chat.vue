@@ -177,7 +177,6 @@ tryOnMounted(async () => {
       rounded="circle"
       app
       size="large"
-      appear
       color="surface"
       icon
       elevation="5"

@@ -73,23 +73,30 @@ const form = useForm(
         v-model="toggleSnackbar.isActive.value"
         location="top"
         color="success"
-        attach="body"
-        rounded="lg"
-        timeout="8901"
+        :timeout="8901"
+        rounded="pill"
+        :content-props="{
+          class: 'px-2',
+        }"
       >
-        <AppBoxFlex class="items-center gap-4">
-          <IconX icon="$complete" size="1.75rem" />
-          <AppBoxBase class="text-body-1 max-w-[44ch] text-center">
-            <p><strong>Vaša poruka je uspešno poslata.</strong></p>
+        <AppBoxFlex center class="gap-4">
+          <IconX icon="$complete" size="2rem" />
+          <AppBoxBase
+            class="text-body-2 max-w-[44ch] text-center font-app-base"
+          >
+            <p class="text-body-1">
+              <strong>Vaša poruka je uspešno poslata.</strong>
+            </p>
             <p>Očekujte odgovor od našeg tima uskoro.</p>
+            <p>Hvala.</p>
           </AppBoxBase>
         </AppBoxFlex>
-        <VSpacer />
         <template #actions>
           <VBtn
+            rounded="pill"
             size="large"
             variant="tonal"
-            class="px-4"
+            class="px-5"
             color="on-success"
             @click="toggleSnackbar.off"
           >
@@ -123,11 +130,11 @@ const form = useForm(
         >
           <template #text>
             <p class="indent-4">
-              Pošaljite nam upit putem forme i otkrijte kako Metal-Promet može
-              da unapredi vaš projekat. Naša ponuda obuhvata sve od izrade
-              ograda, kapija, nadstrešnica i stepeništa, do uslužnog
-              plastificiranja metala. Naš tim stručnjaka će vam rado pružiti
-              rešenja po vašoj meri.
+              Pošaljite nam upit i saznajte kako Metal-Promet može unaprediti
+              vaš projekat. Specijalizovani smo za izradu industrijskih jedinica
+              i opreme po meri i vašim tehničkim zahtevima, uz kompletnu ponudu
+              ograda, kapija, nadstrešnica, stepeništa i uslužnog
+              plastificiranja metala.
             </p>
           </template>
         </VAlert>
@@ -213,21 +220,26 @@ const form = useForm(
           </VTextarea>
 
           <VCardActions
-            class="pa-5"
+            class="pa-8"
             :class="{
               'justify-center !gap-16': !d.mobile.value,
-              'flex-col items-center !gap-4 pb-12': d.mobile.value,
+              'flex-col items-center !gap-5 pb-12': d.mobile.value,
             }"
           >
-            <VBtn variant="plain" type="button" @click="form.clear">
+            <VBtn
+              variant="plain"
+              type="button"
+              @click="form.clear"
+              :class="{ 'order-last': d.mobile.value }"
+            >
               <template #prepend>
                 <IconX icon="$close" size="1.22rem" />
               </template>
               Poništi
             </VBtn>
             <VBtn
-              class="px-4"
-              size="large"
+              class="px-5"
+              size="x-large"
               variant="elevated"
               type="submit"
               :disabled="!form.valid.value"
@@ -235,11 +247,11 @@ const form = useForm(
               <template #prepend>
                 <IconX
                   icon="mdi:send"
-                  size="1.33rem"
+                  size="1.5rem"
                   class="-rotate-45 -translate-y-[2px]"
                 />
               </template>
-              Pošalji upit
+              Pošalji
             </VBtn>
           </VCardActions>
         </VForm>

@@ -166,6 +166,7 @@ const toggleOverlayForm = useToggleFlag();
                       />
                     </VBtn>
                     <AppOverlayScreen
+                      close-on-back
                       v-model="toggleOverlayForm.isActive.value"
                     >
                       <AppFormContact @close="toggleOverlayForm.off" />
