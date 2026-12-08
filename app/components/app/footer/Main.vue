@@ -170,15 +170,30 @@ const d = useDisplay();
                     item.title
                   }}</VListItemTitle>
                 </VListItem>
-                <VListItem link :to="{ name: 'inbox-index' }">
-                  <VListItemTitle class="text-body-2"> Inbox </VListItemTitle>
+                <VListItem
+                  link
+                  :to="{ name: 'inbox-index' }"
+                  class="opacity-75"
+                >
+                  <VListItemTitle class="text-body-2 space-x-2">
+                    <IconX
+                      icon="mdi:account-circle"
+                      size="1.22rem"
+                      class="opacity-50"
+                    />
+                    <span>Inbox</span>
+                  </VListItemTitle>
                 </VListItem>
-                <VListItem link :to="{ name: 'auth' }">
-                  <VListItemTitle class="text-body-2"> Prijava </VListItemTitle>
-                </VListItem>
-                <VListItem link :to="{ name: 'demo' }">
-                  <VListItemTitle class="text-body-2"> demo </VListItemTitle>
-                </VListItem>
+                <template v-if="false">
+                  <VListItem link :to="{ name: 'auth' }">
+                    <VListItemTitle class="text-body-2">
+                      Prijava
+                    </VListItemTitle>
+                  </VListItem>
+                  <VListItem link :to="{ name: 'demo' }">
+                    <VListItemTitle class="text-body-2"> demo </VListItemTitle>
+                  </VListItem>
+                </template>
               </VList>
             </VCol>
 

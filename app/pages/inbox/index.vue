@@ -18,12 +18,14 @@ definePageMeta({
 const d = useDisplay();
 const auth = useAuth();
 const dd = useDocs("inquiries");
+const ddChatDev = useDocs("dev", "chats");
 
 const refToolbar = useTemplateRef("ref-3e23e643-3d06-5aaa-bd76-4093441e4f5e");
 const hToolbar = computed(() => refToolbar.value?.height ?? 0);
 
 tryOnMounted(() => {
   dd.start();
+  ddChatDev.start();
 });
 
 // @@eos
@@ -81,7 +83,7 @@ tryOnMounted(() => {
           <VToolbarItems class="*gap-2">
             <VBtn
               variant="text"
-              class="pe-6"
+              class="pe-8"
               :to="{ name: 'inbox-index' }"
               exact
             >
@@ -102,14 +104,14 @@ tryOnMounted(() => {
 
             <VBtn
               variant="text"
-              class="pe-6"
+              class="pe-8"
               :to="{ name: 'inbox-index-chat' }"
               exact
             >
               <VBadge
                 color="info"
                 location="end"
-                :content="3"
+                :content="$$.size(ddChatDev.data.value)"
                 floating
                 :offset-x="1"
               >
@@ -142,7 +144,7 @@ tryOnMounted(() => {
                 size="1.5rem"
                 class="opacity-50"
               />
-              <VTooltip text="Odjava" theme="dark" />
+              <VTooltip text="Izlaz" theme="dark" />
             </VBtn>
           </VToolbarItems>
         </VToolbar>

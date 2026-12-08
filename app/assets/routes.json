@@ -50,5 +50,5 @@
     "/sr-cyrl/projekti/industrija/krusevac/reaktor-otpadnih-voda",
     "/en/projects/industry/krusevac/water-cleaning-reactor"
   ],
-  "ignore": []
+  "ignore": ["/inbox", "/inbox-chat", "/auth"]
 }

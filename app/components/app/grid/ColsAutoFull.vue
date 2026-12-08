@@ -8,25 +8,14 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div
-    class="app-container-reset component--AppGridColsAutoFull grid grid-rows-1 cols-auto-fill"
+  <AppBoxBase
+    class="component--AppGridColsAutoFull grid grid-rows-1 grid-cols-[auto_1fr]"
   >
-    <div class="app-container-reset" v-bind="props.propsLeft">
+    <AppBoxBase v-bind="props.propsLeft">
       <slot name="left" />
-    </div>
-    <div class="app-container-reset" v-bind="props.propsRight">
+    </AppBoxBase>
+    <AppBoxBase v-bind="props.propsRight">
       <slot name="right" />
-    </div>
-  </div>
+    </AppBoxBase>
+  </AppBoxBase>
 </template>
-
-<!-- scoped component styles -->
-<style lang="scss" scoped>
-.cols-auto-fill {
-  grid-template-columns: auto 1fr;
-}
-</style>
-<!-- css modules, per-class hashing -->
-<style module></style>
-<!-- global styles -->
-<style lang="scss"></style>
