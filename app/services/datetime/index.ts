@@ -10,6 +10,8 @@ export class DatetimeService {
   };
   static readonly dayjs = dayjs;
 
+  readonly dayjs = dayjs;
+
   // @@
   utcnow(template?: string) {
     return dayjs.utc().format(template);

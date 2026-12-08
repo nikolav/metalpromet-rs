@@ -5,6 +5,14 @@
     "hello": "Zdravo"
   },
   "pages": {
+    "inbox": {
+      "title": "Inbox • Metal-Promet Mladenovac",
+      "description": "Inbox • Metal-Promet Mladenovac"
+    },
+    "auth": {
+      "title": "Prijava • Metal-Promet Mladenovac",
+      "description": "Prijava • Metal-Promet Mladenovac"
+    },
     "services": {
       "title": "Delatnosti • Metal-Promet Mladenovac • Industrijska oprema, metalne konstrukcije, stolarija, plastifikacija metala",
       "description": "Metal-Promet Mladenovac specijalizovan je za izradu opreme i jedinica za industrijski sektor, čeličnih konstrukcija, ograda i kapija, uz peskarenje i elektrostatsko farbanje. Zatražite ponudu!"

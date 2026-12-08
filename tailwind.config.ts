@@ -98,17 +98,11 @@ export default {
       },
 
       fontFamily: {
-        sans: [
-          "Inter",
-          "ui-sans-serif",
-          "system-ui",
-          "-apple-system",
-          "Segoe UI",
-          "Roboto",
-          "Arial",
-          "Noto Sans",
-          "sans-serif",
-        ],
+        "app-base": "var(--app-ff-base)",
+        "app-sans": "var(--app-ff-sans)",
+        "app-serif": "var(--app-ff-serif)",
+        "app-mono": "var(--app-ff-mono)",
+        "app-comic": "var(--app-ff-comic)",
       },
 
       borderRadius: {

@@ -21,7 +21,7 @@ watch(
         // @logout
         return navigateTo(
           localePath({
-            name: $$.config("services.auth.DEFAULT_UNAUTHENTICATED_ROUTE_NAME"),
+            name: $$.config("services.auth.DEFAULT_ON_LOGOUT_ROUTE_NAME"),
           }),
         );
 

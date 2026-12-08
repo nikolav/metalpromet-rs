@@ -170,7 +170,7 @@ const d = useDisplay();
                     item.title
                   }}</VListItemTitle>
                 </VListItem>
-                <VListItem link :to="{ name: 'inbox' }">
+                <VListItem link :to="{ name: 'inbox-index' }">
                   <VListItemTitle class="text-body-2"> Inbox </VListItemTitle>
                 </VListItem>
                 <VListItem link :to="{ name: 'auth' }">

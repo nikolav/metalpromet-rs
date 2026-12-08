@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useTheme } from "vuetify";
 import { z } from "zod";
+import { useTheme } from "vuetify";
 
 import { useForm } from "~/composables/forms/use-form";
 import { useToggleFlag } from "~/composables/utils/use-toggle-flag";
@@ -12,7 +12,7 @@ definePageMeta({
     description: "pages.auth.description",
   },
   layout: "default",
-  // middleware: ["auth"],
+  middleware: ["guest"],
   // validate: (route) => {},
   i18n: false,
 });

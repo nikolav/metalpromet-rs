@@ -17,9 +17,13 @@
     "local:iron-bar",
     "local:metal-construction",
     "local:hand-holds-wrench",
+    "material-symbols:mail",
+    "material-symbols:inbox",
+    "material-symbols:logout",
     "material-symbols:home-outline",
     "material-symbols:stairs",
     "material-symbols:siren-outline",
+    "mdi:chat",
     "mdi:lock-open",
     "mdi:stairs",
     "mdi:fire",
@@ -102,6 +106,7 @@
     "mdi:feather",
     "mdi:send",
     "mdi:delete",
+    "mdi:delete-empty",
     "mdi:logout",
     "mdi:file"
   ]

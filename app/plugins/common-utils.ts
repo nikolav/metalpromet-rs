@@ -1,6 +1,8 @@
-import filter from "lodash/filter";
+import chunk from "lodash/chunk";
+import clamp from "lodash/clamp";
 import each from "lodash/each";
 import every from "lodash/every";
+import filter from "lodash/filter";
 import find from "lodash/find";
 import first from "lodash/first";
 import get from "lodash/get";
@@ -18,15 +20,15 @@ import reduce from "lodash/reduce";
 import sample from "lodash/sample";
 import set from "lodash/set";
 import shuffle from "lodash/shuffle";
+import size from "lodash/size";
 import some from "lodash/some";
+import sortBy from "lodash/sortBy";
 import transform from "lodash/transform";
 import trim from "lodash/trim";
 import trimEnd from "lodash/trimEnd";
 import uniq from "lodash/uniq";
 import unset from "lodash/unset";
 import values from "lodash/values";
-import clamp from "lodash/clamp";
-import chunk from "lodash/chunk";
 
 import { v4 as uuid } from "uuid";
 import { nanoid } from "nanoid";
@@ -58,6 +60,8 @@ export default defineNuxtPlugin({
         //   foo => $foo
         $: {
           // lodash
+          sortBy,
+          size,
           filter,
           chunk,
           clamp,

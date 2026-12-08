@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { useDisplay } from "vuetify";
 
+const { $$ } = useNuxtApp();
+const route = useRoute();
 const d = useDisplay();
+
+const showFooter = computed(
+  () => true !== $$.get(route.meta, "context.appFooterHidden"),
+);
+
 // @@eos
 </script>
 <template>
@@ -9,7 +16,7 @@ const d = useDisplay();
     <AppNavAppBar :location="d.smAndUp.value ? 'top' : 'bottom'" />
     <VMain>
       <slot />
-      <AppFooterMain />
+      <AppFooterMain v-if="showFooter" />
     </VMain>
   </AppBoxLayoutWrap>
 </template>
