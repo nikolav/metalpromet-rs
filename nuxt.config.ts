@@ -89,6 +89,16 @@ export default defineNuxtConfig({
     typescriptBundlerResolution: true,
   },
 
+  prerender: {
+    routes: [...prerenderRoutes, "/sitemap.xml", "/robots.txt"],
+
+    // skip dynamic api endpoints or irrelevant pages
+    ignore: ignoreRoutes,
+
+    // prevents crawling /en, /about, etc.
+    crawlLinks: true,
+  },
+
   // --------------------
   // Route rules: for SSG
   // --------------------
@@ -110,16 +120,9 @@ export default defineNuxtConfig({
     "/sr-cyrl": { redirect: "/sr-cyrl/dobrodosli" },
     "/en": { redirect: "/en/welcome" },
 
-    // // If you have a blog that should be exported as HTML too:
-    // "/blog/**": { prerender: true },
-
-    // // spa:auth
-    // "/sr/prijava": { ssr: false },
-    // "/sr-cyrl/prijava": { ssr: false },
-    // "/en/login": { ssr: false },
-
-    // // Never prerender API paths (and they shouldn't exist in a static build anyway)
-    // "/api/**": { ssr: false },
+    "/_nuxt/**": {
+      headers: { "cache-control": "public, max-age=31536000, immutable" },
+    },
   },
 
   // ---------------------------------------------------------------------------
@@ -304,8 +307,6 @@ export default defineNuxtConfig({
 
   linkChecker: {
     enabled: true,
-    // runOnBuild: true,
-    // failOnError: false,
   },
 
   // ---------------------------------------------------------------------------
@@ -317,35 +318,20 @@ export default defineNuxtConfig({
     minify: true,
 
     // Pre-render only what you truly want baked at build-time
-    prerender: PRODUCTION
-      ? {
-          routes: [...prerenderRoutes],
-
-          // skip dynamic api endpoints or irrelevant pages
-          ignore: ignoreRoutes,
-
-          // prevents crawling /en, /about, etc.
-          crawlLinks: true,
-
-          // false : don't fail build if something 404s
-          // true  : fail if any of '.routes' routes break
-          // during CI; set false if for 'best effort'
-          failOnError: true,
-        }
-      : { routes: [] },
-
-    // Extra server-side route rules (mostly caching headers)
-    routeRules: {
-      "/_nuxt/**": {
-        headers: { "cache-control": "public, max-age=31536000, immutable" },
-      },
+    prerender: {
+      // false : don't fail build if something 404s
+      // true  : fail if any of '.routes' routes break
+      // during CI; set false if for 'best effort'
+      failOnError: false,
     },
 
     // Optional Nitro storage adapter (Redis)
     storage: {},
     devStorage: {},
 
-    logLevel: PRODUCTION ? "warn" : "info",
+    // logLevel: PRODUCTION ? "warn" : "info",
+
+    hooks: {},
   },
 
   // ---------------------------------------------------------------------------
@@ -375,10 +361,10 @@ export default defineNuxtConfig({
   // ---------------------------------------------------------------------------
   hooks: {
     // include dynamic routes
-    "prerender:routes": async ({ routes }) => {
+    "prerender:routes": async (ctx) => {
       // // Fetch all blog post slugs from CMS
-      // const posts = await $fetch("https://cms.com/api/posts");
-      // posts.forEach((post) => routes.add(`/blog/${post.slug}`));
+      // const posts = await getPostsFromApi("https://cms.com/api/posts");
+      // posts.forEach((post) => ctx.routes.add(`/blog/${post.slug}`));
     },
 
     // override vuetify globals

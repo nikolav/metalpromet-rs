@@ -48,7 +48,11 @@
 
     "/sr/projekti/industrija/krusevac/reaktor-otpadnih-voda",
     "/sr-cyrl/projekti/industrija/krusevac/reaktor-otpadnih-voda",
-    "/en/projects/industry/krusevac/water-cleaning-reactor"
+    "/en/projects/industry/krusevac/water-cleaning-reactor",
+
+    "/inbox",
+    "/inbox-chat",
+    "/auth"
   ],
-  "ignore": ["/inbox", "/inbox-chat", "/auth"]
+  "ignore": []
 }
